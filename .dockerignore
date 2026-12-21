@@ -1,0 +1,23 @@
+# Contrôle de version et métadonnées dépôt
+.git/
+.github/
+.gitignore
+LICENSE
+README.md
+**/README.md
+
+# Configuration et données locales
+.env
+.env.*
+data/
+
+# Éditeurs et OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Ajoutez ici les caches, environnements virtuels et dossiers de tests
+# propres à votre langage (ex. __pycache__/, .venv/, node_modules/, target/, build/).

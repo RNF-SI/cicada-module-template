@@ -1,0 +1,195 @@
+/* ============================================================================
+ * Charte graphique minimale CICADA (WCAG AA)
+ * Supporte les 4 thèmes de tuile : primary | terra-cotta | salmon | yellow
+ * ============================================================================ */
+
+:root {
+  --primary: #025359;
+  --primary-hover: #037780;
+  --terra-cotta: #B74D5D;
+  --secondary-salmon: #F5B399;
+  --secondary-yellow: #FEC180;
+
+  --black: #343433;
+  --gray-dark: #746F6E;
+  --gray-light: #E4E4E4;
+  --beige: #F8F5F1;
+  --white: #FFFFFF;
+
+  --font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --shadow-light: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+  /* Thème par défaut : primary */
+  --page-bg: var(--beige);
+  --hero-bg: var(--primary);
+  --hero-fg: var(--white);
+  --hero-btn-bg: var(--white);
+  --hero-btn-fg: var(--primary);
+}
+
+html[data-theme="terra-cotta"],
+body[data-theme="terra-cotta"] {
+  --page-bg: #FDF3F4;
+  --hero-bg: var(--terra-cotta);
+  --hero-fg: var(--white);
+  --hero-btn-bg: var(--white);
+  --hero-btn-fg: var(--terra-cotta);
+}
+
+html[data-theme="salmon"],
+body[data-theme="salmon"] {
+  --page-bg: #FDF5F2;
+  --hero-bg: var(--secondary-salmon);
+  --hero-fg: var(--primary);
+  --hero-btn-bg: var(--primary);
+  --hero-btn-fg: var(--white);
+}
+
+html[data-theme="yellow"],
+body[data-theme="yellow"] {
+  --page-bg: var(--beige);
+  --hero-bg: var(--secondary-yellow);
+  --hero-fg: var(--primary);
+  --hero-btn-bg: var(--primary);
+  --hero-btn-fg: var(--white);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: var(--font-family);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--black);
+  background-color: var(--page-bg);
+}
+
+.module-page {
+  min-height: 100vh;
+  padding-bottom: 40px;
+}
+
+.hero-section {
+  background-color: var(--hero-bg);
+  color: var(--hero-fg);
+  padding: 24px 32px 32px;
+}
+
+.hero-content {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.breadcrumb {
+  margin-bottom: 16px;
+}
+
+.breadcrumb-home {
+  appearance: none;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: var(--hero-fg);
+  font: inherit;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.breadcrumb-home:hover {
+  opacity: 0.85;
+}
+
+.hero-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.hero-subtitle {
+  margin: 0 0 4px;
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+.hero-header h1 {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+.btn-hero {
+  appearance: none;
+  border: none;
+  background-color: var(--hero-btn-bg);
+  color: var(--hero-btn-fg);
+  font: inherit;
+  font-weight: 700;
+  padding: 10px 18px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.btn-hero:hover {
+  opacity: 0.92;
+}
+
+.content-container {
+  max-width: 1120px;
+  margin: 24px auto 0;
+  padding: 0 32px;
+}
+
+.card {
+  background-color: var(--white);
+  border: 1px solid var(--gray-light);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-light);
+  padding: 24px 28px;
+}
+
+.card h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  color: var(--primary);
+}
+
+.card p {
+  margin: 0 0 16px;
+  color: var(--gray-dark);
+}
+
+.checklist {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.checklist li + li {
+  margin-top: 6px;
+}
+
+code {
+  background-color: var(--beige);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.status-banner {
+  margin-top: 20px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background-color: var(--beige);
+  border-left: 4px solid var(--primary);
+  color: var(--black);
+}

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="primary">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!--
+    IMPORTANT (sécurité cross-origin) :
+    Votre backend doit injecter ici la valeur échappée de l'en-tête HTTP serveur
+    `X-Cicada-Host-Origin` avant de renvoyer ce fichier sur `GET /`.
+  -->
+  <meta name="cicada-host-origin" content="" />
+  <title>Mon module — CICADA</title>
+  <!-- Chemins strictement relatifs (le module est servi sous /api/modules/proxy/<code>/) -->
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./cicada-bridge.js" defer></script>
+</head>
+<body data-theme="primary">
+  <main class="module-page">
+    <header class="hero-section">
+      <div class="hero-content">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane">
+          <button type="button" class="breadcrumb-home" id="btn-home" title="Retour à l'accueil CICADA">
+            ← Accueil CICADA
+          </button>
+        </nav>
+
+        <div class="hero-header">
+          <div>
+            <p class="hero-subtitle">Module externe CICADA</p>
+            <h1 id="module-title">Mon module</h1>
+          </div>
+          <div class="hero-actions">
+            <button type="button" class="btn-hero" id="btn-test-notify">
+              Tester une notification CICADA
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="content-container">
+      <div class="card">
+        <h2>Votre module est prêt à être développé</h2>
+        <p>
+          Ce gabarit minimaliste n'impose aucun framework ni aucun langage backend.
+          Remplacez ce contenu par votre interface (HTML/CSS/JS, Vue, Angular, React, WebAssembly…).
+        </p>
+
+        <ul class="checklist">
+          <li>Utilisez uniquement des chemins relatifs (<code>./styles.css</code>, <code>./api/...</code>).</li>
+          <li>Envoyez vos appels API avec <code>credentials: 'same-origin'</code>.</li>
+          <li>N'utilisez jamais <code>alert()</code>, <code>confirm()</code>, <code>prompt()</code> ni <code>window.open()</code> dans l'iframe sandboxée.</li>
+          <li>Échangez avec CICADA via <code>window.CicadaBridge</code> (<code>postMessage</code> sécurisé par <code>X-Cicada-Host-Origin</code>).</li>
+        </ul>
+
+        <div class="status-banner" id="status-banner" role="status" aria-live="polite" hidden></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
